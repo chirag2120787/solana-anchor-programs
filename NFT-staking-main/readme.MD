@@ -585,3 +585,15 @@ impl<'info> Claim<'info> {
 In here, we will mint the rewards to the user ATA.
 
 Finally, we reset his total points back to 0.
+
+---
+
+## Build & test
+
+```bash
+yarn install
+anchor build
+anchor test
+```
+
+`anchor test` starts a local validator with the Metaplex Token Metadata program (`metaqbxx…`) cloned from mainnet (see `[test.validator]` in `Anchor.toml`), so it needs network access. `tests/nft-staking.ts` mints and verifies a collection NFT, then runs `initialize_config` → `initialize_user` → `stake` → `unstake` → `claim`.

@@ -1,5 +1,9 @@
 # Anchor Escrow
 
+> **Status: work in progress.** The `Escrow` state and the `Make` and `Refund` account contexts (with their CPI logic) are in `programs/anchor-escrow/src`. They aren't wired into the `#[program]` module yet, which only exposes a placeholder `initialize`. `Take` (`instructions/take.rs`) is an unfinished draft, and `tests/anchor-escrow.ts` is commented out. The walkthrough below describes the intended design.
+>
+> Build & test (once the instructions are wired up): `yarn install && anchor build && anchor test`.
+
 A solana program which holds on to the funds until a condition is met. There will be a user (maker) who initiates, deposits their tokens (in this case, mint_a) to the vault owned by the our program in exchange for an amount of tokens (in this case, mint_b). 
 Now any user (taker) can take up their offer and deposit the amount expected by the maker and receive the tokens of mint_a from the vault to their account atomically. 
 So this is how we achieve a trustless conditional transfer.
@@ -36,7 +40,6 @@ The escrow account will hold the following data:
 
 ## The user will be able to create an escrow account. For that, we create the following context:
 
-![make workflow](escrow_imgs/make.png)
   
   ```rust
  #[derive(Accounts)]
@@ -127,7 +130,6 @@ In the `save_escrow` function, we set the escrow account's data. In the `deposit
 
 ## The maker of an escrow can refund the tokens from the vault and close the escrow account. For that, we create the following context:
 
-![make workflow](escrow_imgs/refund.png)
 
 ```rust
 #[derive(Accounts)]
@@ -222,7 +224,6 @@ Since the transfer occurs from a PDA, we need to pass the seeds while defining t
 
 ## The Taker of an escrow can deposit tokens of mint_b to the maker and recieve tokens of mint_a that the maker deposited. For that, we create the following context:
 
-![make workflow](escrow_imgs/take.png)
 
 ```rust
 #[derive(Accounts)]
