@@ -14,3 +14,9 @@ target/
 *.png
 
 *.env
+
+# Build / tooling artifacts
+node_modules/
+.anchor/
+test-ledger/
+**/*.rs.bk
